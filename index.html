@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apoie o Com-Fé-CaFé</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Com-Fé-CaFé, espetáculo de dança do Núcleo Dédalos, estreia em maio de 2027 em Piracicaba. Saiba como apoiar: Imposto de Renda, financiamento coletivo ou patrocínio de marcas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Martel+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: página única em faixas alternadas, branco e verde-sálvia (como a apresentação do ComFÉ);
+   abertura em faixa escura de terra; as três formas de apoio lado a lado, depois detalhadas uma a uma */
+:root {
+  --bg: #ffffff;
+  --band: #dfece9;        /* sálvia da apresentação ComFÉ */
+  --line: #c5d2cf;
+  --ink: #272d45;         /* texto azul-ardósia da apresentação */
+  --muted: #5d6578;
+  --leaf: #2e6b55;        /* folha do cafeeiro: ações */
+  --leaf-ink: #ffffff;
+  --cherry: #9b2335;      /* cereja do café: meta e prazos */
+  --soil: #2b221c;        /* terra: abertura */
+  --soil-ink: #f1ece6;
+  --soil-muted: #bfb3a6;
+  --pend-bg: #fff2b3;
+  --pend-line: #d9b300;
+  --display: "Kanit", "Helvetica Neue", Arial, sans-serif;
+  --text: "Martel Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151916; --band: #1d2622; --line: #33423c; --ink: #e6ebe8; --muted: #a5b0aa;
+    --leaf: #7cc3a3; --leaf-ink: #10241b; --cherry: #f08a98; --soil: #0f0c0a; --soil-ink: #efe8e0; --soil-muted: #a99d90;
+    --pend-bg: #4a3f0c; --pend-line: #c9a300; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151916; --band: #1d2622; --line: #33423c; --ink: #e6ebe8; --muted: #a5b0aa;
+  --leaf: #7cc3a3; --leaf-ink: #10241b; --cherry: #f08a98; --soil: #0f0c0a; --soil-ink: #efe8e0; --soil-muted: #a99d90;
+  --pend-bg: #4a3f0c; --pend-line: #c9a300; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.6; margin: 0; }
+.in { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section, .band { padding-block: 64px; }
+.band { background: var(--band); }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(30px, 5vw, 44px); }
+h3 { font-size: 24px; font-weight: 400; }
+p { margin: 0; }
+a { color: var(--leaf); }
+.eyebrow { font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf); }
+.lead { font-size: 18px; max-width: 62ch; }
+.muted { color: var(--muted); }
+.stack { display: grid; gap: 16px; }
+.pend { background: var(--pend-bg); outline: 1px dashed var(--pend-line); padding: 0 4px; border-radius: 3px; }
+
+/* aviso de rascunho */
+.draft { background: var(--pend-bg); color: var(--ink); font-size: 13px; padding-block: 8px; }
+
+/* topo */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 400; font-size: 18px; text-decoration: none; color: var(--ink); }
+.brand span { color: var(--muted); font-weight: 300; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--leaf); text-decoration: underline; }
+
+/* abertura */
+.hero { background-color: var(--soil); background-image: linear-gradient(90deg, rgba(31,24,19,.94) 0%, rgba(31,24,19,.78) 40%, rgba(31,24,19,.12) 100%), url("img/campo-caminhada.jpg"); background-size: cover; background-position: center right; color: var(--soil-ink); padding-block: 80px 56px; }
+.hero .in { display: grid; gap: 24px; }
+.hero h1 { font-size: clamp(38px, 7vw, 72px); max-width: 15ch; }
+.kicker { font-family: var(--display); font-weight: 300; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.25; max-width: 30ch; margin: 0; color: #e7dfd6; }
+.hero .lead { color: var(--soil-ink); }
+.hero .eyebrow { color: #a9d6c2; }
+.doors { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 999px; padding: 11px 18px; border: 1px solid transparent; cursor: pointer; }
+.btn.solid { background: var(--leaf); color: var(--leaf-ink); }
+.btn.ghost { border-color: currentColor; color: inherit; background: transparent; }
+.btn:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
+.hero .btn.ghost { color: var(--soil-ink); }
+
+.shot { margin: 0; display: grid; gap: 8px; }
+.shot img { width: 100%; max-width: 100%; height: auto; display: block; border-radius: 6px; }
+.shot figcaption, .credit { font-size: 12px; color: var(--muted); }
+.gallery { display: flex; gap: 8px; margin-top: 32px; align-items: flex-start; }
+.gallery img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; min-width: 0; }
+.porta-label { font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf); }
+.notify { border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; }
+.notify .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.notify label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; min-width: 0; }
+.notify input { font: 400 16px var(--text); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px 7px; min-width: 0; width: 100%; }
+.notify input:focus { outline: 2px solid var(--leaf); outline-offset: 1px; }
+
+/* os estados do café */
+.states { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; color: var(--soil-muted); }
+.states li { display: flex; align-items: center; gap: 8px; }
+.states i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+
+/* termômetro */
+.meter { display: grid; gap: 8px; max-width: 560px; }
+.meter .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; }
+.meter strong { font-family: var(--display); font-weight: 400; font-size: 28px; font-variant-numeric: tabular-nums; }
+.bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+.bar span { display: block; height: 100%; background: #c9475a; border-radius: 999px; min-width: 6px; }
+.meter small { color: var(--soil-muted); font-size: 13px; }
+
+/* espetáculo */
+.two { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; }
+.two > * { min-width: 0; }
+.photo { aspect-ratio: 4 / 5; max-width: 100%; background: var(--band); border: 1px solid var(--line); border-radius: 6px; display: grid; place-items: end start; padding: 14px; font-size: 13px; color: var(--muted); }
+.band .photo { background: var(--bg); }
+dl.credits { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; font-size: 15px; }
+dl.credits dt { color: var(--muted); }
+dl.credits dd { margin: 0; }
+ol.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--leaf); }
+ol.timeline li { padding: 14px 14px 0 0; display: grid; gap: 4px; min-width: 0; }
+ol.timeline b { font-family: var(--display); font-weight: 400; font-size: 18px; }
+ol.timeline span { font-size: 14px; color: var(--muted); }
+ol.timeline li.now b { color: var(--cherry); }
+
+/* o que o apoio paga */
+ul.pays { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+ul.pays li { background: var(--bg); padding: 18px; display: grid; gap: 4px; }
+.band ul.pays li { background: var(--band); }
+ul.pays b { font-family: var(--display); font-weight: 400; font-size: 18px; }
+
+/* portas */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.door { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: grid; gap: 12px; align-content: start; text-decoration: none; color: var(--ink); }
+.door:hover, .door:focus-visible { border-color: var(--leaf); }
+.door .who { font-size: 14px; color: var(--muted); }
+.door .go { font-weight: 600; color: var(--leaf); font-size: 15px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--cherry); border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; width: fit-content; }
+
+.detail { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding-block: 48px; border-top: 1px solid var(--line); }
+.detail:first-of-type { border-top: 0; }
+.detail > * { min-width: 0; }
+.detail aside { display: grid; gap: 10px; align-content: start; }
+ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.box { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 6px; }
+.warn { border-color: var(--cherry); }
+.warn b { color: var(--cherry); }
+
+/* calculadora */
+.calc { background: var(--band); border-radius: 8px; padding: 22px; display: grid; gap: 18px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+legend, label.q { font-weight: 600; font-size: 15px; padding: 0; }
+.help { font-size: 13px; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14px; background: var(--bg); }
+.seg input:checked + label { background: var(--leaf); border-color: var(--leaf); color: var(--leaf-ink); }
+.seg input:focus-visible + label { outline: 2px solid var(--leaf); outline-offset: 2px; }
+.money { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 260px; }
+.money span { padding: 0 4px 0 12px; color: var(--muted); }
+.money input { border: 0; background: transparent; color: var(--ink); font: 400 18px var(--text); padding: 9px 12px 7px 4px; width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.money:focus-within { outline: 2px solid var(--leaf); outline-offset: 1px; }
+.money input:focus { outline: none; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.check input { margin-top: 5px; accent-color: var(--leaf); width: 18px; height: 18px; flex: none; }
+.result { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+.result .label { font-size: 13px; color: var(--leaf); font-weight: 600; }
+.result.blocked .label { color: var(--cherry); }
+.big { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 8vw, 52px); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* recompensas */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+th, td { text-align: left; padding: 10px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); font-weight: 400; color: var(--muted); font-size: 14px; }
+td.v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+
+/* pix */
+.copy { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.copy code { font-size: 15px; background: var(--band); padding: 6px 10px; border-radius: 6px; user-select: all; }
+
+/* empresas */
+.biz { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: grid; gap: 8px; align-content: start; }
+.biz .price { font-family: var(--display); font-size: 22px; font-weight: 400; }
+
+/* dúvidas */
+details { border-bottom: 1px solid var(--line); padding-block: 14px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 8px; max-width: 70ch; }
+
+/* apoiadores e rodapé */
+.empty { border: 1px dashed var(--line); border-radius: 8px; padding: 22px; color: var(--muted); }
+footer { background: var(--soil); color: var(--soil-ink); padding-block: 40px; font-size: 14px; }
+footer .in { display: grid; gap: 14px; }
+footer a { color: #a9d6c2; }
+footer .marks { border: 1px dashed var(--soil-muted); border-radius: 6px; padding: 14px; color: var(--soil-muted); }
+
+@media (max-width: 860px) {
+  .gallery { flex-direction: column; }
+  .gallery img { flex: none !important; }
+  .notify .grid2 { grid-template-columns: 1fr; }
+  .hero { background-image: linear-gradient(180deg, rgba(31,24,19,.9) 0%, rgba(31,24,19,.72) 100%), url("img/campo-caminhada.jpg"); }
+  .two, .detail { grid-template-columns: 1fr; gap: 24px; }
+  .cards3 { grid-template-columns: 1fr; }
+  dl.credits { grid-template-columns: 1fr; gap: 0; }
+  dl.credits dd { margin-bottom: 10px; }
+  ol.timeline { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  .photo { aspect-ratio: 16 / 10; }
+  nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#inicio">Com-Fé-CaFé <span>· Núcleo Dédalos</span></a>
+    <nav aria-label="Seções">
+      <a href="#espetaculo">O espetáculo</a>
+      <a href="#apoiar">Como apoiar</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="in">
+      <div class="eyebrow">Núcleo Dédalos · dezembro de 2026 a janeiro de 2027</div>
+      <h1>Campanha de apoio ao Com-Fé-CaFé</h1>
+      <p class="kicker">Vamos construir juntos o novo espetáculo do Núcleo Dédalos.</p>
+      <p class="lead">Um espetáculo de dança contemporânea sobre o café, a terra e o corpo, com estreia prevista para maio de 2027, em Piracicaba. Os ensaios começam em fevereiro, e quem apoia agora faz parte dessa construção.</p>
+      <div class="doors">
+        <a class="btn solid" href="#imposto">Destinar parte do meu IR</a>
+        <a class="btn ghost" href="#coletivo">Apoiar o financiamento coletivo</a>
+        <a class="btn ghost" href="#marcas">Minha marca quer apoiar</a>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="row"><strong id="m-valor">R$ 0</strong><span>de <span id="m-meta">R$ 25.000</span> da campanha</span></div>
+        <div class="bar"><span id="m-bar" style="width:0%"></span></div>
+        <small>Somamos o que entra pelo Imposto de Renda e pelo financiamento coletivo.</small>
+      </div>
+      <ul class="states" aria-label="Os estados do café no espetáculo">
+        <li><i style="background:#5f8f4e"></i>planta viva</li>
+        <li><i style="background:#b8323f"></i>grão</li>
+        <li><i style="background:#7a4a2a"></i>pó</li>
+        <li><i style="background:#3a2418"></i>preparo</li>
+        <li><i style="background:#57483a"></i>resíduo</li>
+        <li><i style="background:#1d1a17;box-shadow:0 0 0 1px #8a7f73"></i>de volta à terra</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="espetaculo">
+    <div class="in two">
+      <div class="stack">
+        <div class="eyebrow">O espetáculo</div>
+        <h2>Com-Fé-CaFé</h2>
+        <p class="lead">O café ocupa um lugar central na história do Brasil e do interior paulista: transformou paisagens, cidades, relações de trabalho e modos de vida. É também gesto de todo dia e memória afetiva, hospitalidade, pausa, encontro. Na xícara, porém, quase nada disso aparece: nem a terra, nem o trabalho, nem o tempo e os ciclos que o sustentam.</p>
+        <p>Com-Fé-CaFé é um espetáculo de dança contemporânea que propõe uma reaproximação sensível entre o corpo e a terra. O café é o protagonista de uma dramaturgia material, histórica e corporal: mudas vivas, grãos, sementes, terra e matéria orgânica compõem o espaço por onde a dança se move. Ao tomar o café como matéria de movimento, a criação busca tornar visível o que costuma passar despercebido: o tempo da espera, o gesto repetido do trabalho, o cultivo, o resíduo do consumo e a possibilidade de retorno à terra.</p>
+        <p>O espetáculo é um desdobramento de Territórios Transcendentes, pesquisa do Núcleo sobre a regeneração da terra, que aproxima saberes de povos indígenas amazônicos ligados à formação da Terra Preta de Índio e o que a ciência sabe hoje sobre o biochar e os ciclos do carbono. Em Com-Fé-CaFé, regenerar é movimento: o corpo, assim como a terra, é atravessado por ciclos de desgaste e renovação.</p>
+        <blockquote style="margin: 8px 0 0; padding-left: 20px; border-left: 2px solid currentColor; font-style: italic">Que a arte possa ser também um lugar de cultivo. Cultivar a terra. Cultivar os afetos. Cultivar a esperança.<br><span style="font-style: normal; font-size: 14px; opacity: .75">Luiza Banov</span></blockquote>
+        <h3>Equipe do projeto</h3>
+        <dl class="credits">
+          <dt>Concepção e coordenação</dt><dd>Luiza Banov</dd>
+          <dt>Direção artística e coreográfica</dt><dd>Sayonara Pereira</dd>
+          <dt>Elenco</dt><dd>Luiza Banov e Murilo Mello</dd>
+          <dt>Cenografia</dt><dd>Denize Bizute</dd>
+          <dt>Direção de produção</dt><dd>Tati Alves · <a href="https://tatialves-producao.netlify.app/" target="_blank" rel="noopener">site</a> · <a href="https://www.instagram.com/producao.tatialves/" target="_blank" rel="noopener">@producao.tatialves</a></dd>
+          <dt>Realização</dt><dd>Núcleo Dédalos</dd>
+        </dl>
+      </div>
+      <figure class="shot"><img src="img/kokedamas.jpg" alt="Três bailarinos entre kokedamas suspensas e terra espalhada no chão" loading="lazy"><figcaption>Imagem de referência para o Com-Fé-CaFé.</figcaption></figure>
+    </div>
+    <div class="in" style="margin-top:48px">
+      <ol class="timeline" aria-label="Calendário">
+        <li class="now"><b>Dezembro e janeiro</b><span>Campanha de apoio · financiamento coletivo até 15/01</span></li>
+        <li><b>Fevereiro a abril</b><span>12 semanas de ensaios em Piracicaba</span></li>
+        <li><b>Abril</b><span>Ensaio aberto para quem apoiou</span></li>
+        <li><b>Maio de 2027</b><span>Estreia em Piracicaba</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="band" id="nucleo">
+    <div class="in two">
+      <div class="stack">
+        <div class="eyebrow">Quem faz</div>
+        <h2>Núcleo Dédalos</h2>
+        <p class="lead">Em atividade em Piracicaba desde 2010, o Núcleo Dédalos trabalha na interface entre criação em dança, pedagogia do corpo e pesquisa.</p>
+        <p>Entre seus trabalhos estão ...labirintos intermitentes... (2017) e Sopro (2023), apresentados no Sesc Piracicaba, e Gestos Transitantes (2019), que estreou no Teatro do Engenho Central em coprodução com o LAPETT/ECA-USP. Ao longo dessa trajetória, o Núcleo realizou projetos com apoio do FAC Piracicaba, do ProAC e do Sesc SP.</p>
+        <p>O Núcleo é coordenado por Luiza Banov, bailarina, coreógrafa e doutora em Artes Cênicas pela ECA/USP. Sua pesquisa toma o movimento como princípio de transformação e regeneração do corpo, em diálogo com a dança moderna e com práticas somáticas como o Método Franklin e o GYROTONIC®.</p>
+        <p><a href="https://www.instagram.com/nucleodedalos/">@nucleodedalos no Instagram</a></p>
+      </div>
+      <div class="stack">
+        <h3>O que o seu apoio paga</h3>
+        <ul class="pays">
+          <li><b>Criação</b><span class="muted">Cachês da direção e dos bailarinos durante os ensaios</span></li>
+          <li><b>Cena viva</b><span class="muted">Cenário com mudas, grãos, sementes, terra e matéria orgânica; figurino, luz e trilha original</span></li>
+          <li><b>Estreia</b><span class="muted">Técnica, transporte, alimentação da equipe e acessibilidade, com Libras e audiodescrição</span></li>
+        </ul>
+        <p class="muted" style="font-size:14px">A montagem completa custa a partir de R$ 79 mil. A campanha de apoio paga o começo dos ensaios.</p>
+      </div>
+    </div>
+    <div class="in">
+      <div class="gallery">
+        <img style="flex: 1.778" src="img/trio-palco.jpg" alt="Três bailarinos sentados no chão do palco, braços estendidos para a frente" loading="lazy">
+        <img style="flex: 0.788" src="img/luiza.jpg" alt="Luiza Banov segura um tecido branco nas mãos" loading="lazy">
+        <img style="flex: 1.198" src="img/sayo-luiza.jpg" alt="Sayonara Pereira e uma bailarina com tecido vermelho" loading="lazy">
+      </div>
+      <p class="credit" style="margin-top:8px">Trabalhos do Núcleo Dédalos. Fotos: Nanah D'Luize e acervo do Núcleo.</p>
+    </div>
+  </div>
+
+  <section id="apoiar">
+    <div class="in stack" style="gap:28px">
+      <div class="stack">
+        <div class="eyebrow">Como apoiar</div>
+        <h2>Três jeitos de entrar</h2>
+        <p class="lead">Escolha o que combina com você: como pessoa, pelo Imposto de Renda ou pelo financiamento coletivo; como empresa, com a sua marca.</p>
+      </div>
+      <div class="cards3">
+        <a class="door" href="#imposto">
+          <span class="tag">até 30/12</span>
+          <h3>Imposto de Renda</h3>
+          <span class="who">Pessoa física, pela Lei Rouanet. Para quem faz a declaração completa. Até 6% do imposto devido, que volta inteiro na declaração de 2027.</span>
+          <span class="go">Calcular quanto posso destinar</span>
+        </a>
+        <a class="door" href="#coletivo">
+          <span class="tag">até 15/01 · a partir de R$ 20</span>
+          <h3>Financiamento coletivo</h3>
+          <span class="who">Pessoa física, pela Benfeitoria. Para quem faz a declaração simplificada, não declara ou é familiar da equipe. Com recompensas.</span>
+          <span class="go">Ver as recompensas</span>
+        </a>
+        <a class="door" href="#marcas">
+          <span class="tag">empresas</span>
+          <h3>Sua marca apoia</h3>
+          <span class="who">Para empresas que querem a marca ligada a um espetáculo sobre café, terra e regeneração: patrocínio, fornecimento ou Lei Rouanet.</span>
+          <span class="go">Ver as formas de parceria</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="detail" id="imposto">
+          <aside>
+            <span class="porta-label">Pessoa física · Lei Rouanet</span>
+            <h3>Destine parte do seu Imposto de Renda</h3>
+            <span class="tag">até 30/12/2026</span>
+            <p class="muted">Pela Lei Rouanet, quem faz a declaração completa pode destinar até 6% do imposto devido a um projeto cultural. Você adianta o valor agora e ele volta inteiro na declaração de 2027, como imposto a menos ou restituição a mais.</p>
+          </aside>
+          <div class="stack">
+            <form class="calc" id="calc" novalidate>
+              <fieldset>
+                <legend>Como você faz a declaração do Imposto de Renda?</legend>
+                <div class="seg" role="radiogroup">
+                  <input type="radio" name="modelo" id="m-completa" value="completa" checked><label for="m-completa">Completa</label>
+                  <input type="radio" name="modelo" id="m-simplificada" value="simplificada"><label for="m-simplificada">Simplificada</label>
+                  <input type="radio" name="modelo" id="m-nao" value="nao"><label for="m-nao">Não declaro</label>
+                  <input type="radio" name="modelo" id="m-sei" value="naosei"><label for="m-sei">Não sei</label>
+                </div>
+              </fieldset>
+              <fieldset id="f-devido">
+                <label class="q" for="devido">Imposto devido na sua última declaração</label>
+                <div class="money"><span>R$</span><input id="devido" inputmode="decimal" autocomplete="off" value="20.000,00" aria-describedby="devido-help"></div>
+                <p class="help" id="devido-help">Fica no resumo da declaração, na linha “Imposto devido”. Não é o imposto a pagar nem a restituição.</p>
+              </fieldset>
+              <fieldset id="f-outros">
+                <label class="q" for="outros">Você já destina parte do IR a outros incentivos?</label>
+                <div class="money"><span>R$</span><input id="outros" inputmode="decimal" autocomplete="off" value="0,00" aria-describedby="outros-help"></div>
+                <p class="help" id="outros-help">Fundos da criança e do adolescente, do idoso e projetos audiovisuais dividem o mesmo limite de 6%. Deixe zero se não destina.</p>
+              </fieldset>
+              <label class="check" for="parente"><input type="checkbox" id="parente"><span>Sou cônjuge, parente até o terceiro grau, sogro, cunhado ou dependente de alguém da equipe do espetáculo.</span></label>
+              <div class="result" id="result" aria-live="polite">
+                <div class="label" id="r-label">Você pode destinar até</div>
+                <div class="big" id="r-big">R$ 1.200,00</div>
+                <p id="r-text" class="help" style="font-size:14px"></p>
+              </div>
+            </form>
+            <ol class="steps">
+              <li>Faça um depósito ou TED para a conta de captação do projeto no Banco do Brasil, identificado com o seu CPF. Não use Pix nesta conta: o depósito precisa sair identificado.</li>
+              <li>Para valer na declaração de 2027, o dinheiro precisa cair até <strong>30 de dezembro de 2026</strong>.</li>
+              <li>Avise a produção pelo formulário. Você recebe o recibo do projeto.</li>
+              <li>Na declaração do ano que vem, informe o valor na ficha Doações Efetuadas.</li>
+            </ol>
+            <div class="box">
+              <b>Conta de captação (Banco do Brasil)</b>
+              <span>Agência <b>0056-6</b> · Conta corrente <b>150.968-3</b></span>
+              <span>Favorecido: AMBIO – Representação e Assessoria Ltda. · CNPJ <b>01.323.762/0001-91</b></span>
+              <span class="muted" style="font-size:14px">É este CNPJ que você informa na ficha Doações Efetuadas da declaração.</span>
+            </div>
+            <form class="notify" id="notify" novalidate>
+              <b>Já depositei: quero meu recibo</b>
+              <p class="help" style="margin:0">Preencha e envie para a produção pelo WhatsApp. Na mesma conversa, mande a foto do comprovante. Seus dados servem só para emitir o recibo do projeto.</p>
+              <div class="grid2">
+                <label for="n-nome">Nome completo<input id="n-nome" autocomplete="name"></label>
+                <label for="n-cpf">CPF<input id="n-cpf" inputmode="numeric" autocomplete="off"></label>
+                <label for="n-email">E-mail<input id="n-email" type="email" autocomplete="email"></label>
+                <label for="n-valor">Valor depositado (R$)<input id="n-valor" inputmode="decimal" autocomplete="off"></label>
+                <label for="n-data">Data do depósito<input id="n-data" type="date"></label>
+              </div>
+              <p><a class="btn solid" id="n-send" href="https://wa.me/5519992112657" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="detail" id="coletivo">
+          <aside>
+            <span class="porta-label">Pessoa física · Benfeitoria</span>
+            <h3>Apoie pelo financiamento coletivo</h3>
+            <span class="tag">até 15/01/2027</span>
+            <p class="muted">Na Benfeitoria, de 7 de dezembro de 2026 a 15 de janeiro de 2027. A primeira meta, de R$ 10 mil, paga o primeiro mês de ensaios. Com R$ 15 mil, começam os figurinos e a concepção do cenário. Com R$ 20 mil, os ensaios ganham mais duas semanas. A campanha é tudo ou nada: se a primeira meta não for atingida, o valor volta para quem contribuiu.</p>
+          </aside>
+          <div class="stack">
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Apoio</th><th>Nome</th><th>O que você recebe</th></tr></thead>
+                <tbody>
+                  <tr><td class="v">Qualquer valor</td><td>Apoio livre</td><td>Nosso agradecimento. Pode ser anônimo.</td></tr>
+                  <tr><td class="v">R$ 20</td><td>Cafezinho</td><td>Seu nome no site, se quiser</td></tr>
+                  <tr><td class="v">R$ 50</td><td>Coado</td><td>O anterior, mais seu nome no programa da estreia e o diário dos ensaios por e-mail, de fevereiro a maio</td></tr>
+                  <tr><td class="v">R$ 100</td><td>Ensaio aberto</td><td>O anterior, mais o convite para o ensaio aberto de abril</td></tr>
+                  <tr><td class="v">R$ 200</td><td>Na plateia</td><td>O anterior, mais um ingresso para a estreia</td></tr>
+                  <tr><td class="v">R$ 300</td><td>Oficina</td><td>O anterior, mais uma vaga numa oficina de corpo e movimento com o Núcleo Dédalos, em data a definir</td></tr>
+                  <tr><td class="v">R$ 800</td><td>Vivência</td><td>O anterior, mais uma vivência de dança com a Luiza e o elenco, em abril, para um grupo de até 20 pessoas, e uma muda de café</td></tr>
+                  <tr><td class="v">R$ 1.500</td><td>Madrinha ou padrinho</td><td>O anterior, mais uma visita guiada à máquina de biochar e à sua aplicação numa horta, para um grupo de até 10 pessoas</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted">Quer apoiar sem recompensa? Escolha o apoio livre, de qualquer valor. Ele pode ser anônimo e também conta para a meta.</p>
+            <p><a class="btn solid" href="https://benfeitoria.com/comfecafe2027" target="_blank" rel="noopener">Ir para a campanha na Benfeitoria</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" id="marcas">
+    <div class="in stack" style="gap:28px">
+      <div class="two" style="align-items:center">
+      <div class="stack">
+        <div class="porta-label">Empresas · patrocínio e fornecimento</div>
+        <h2>Sua marca no Com-Fé-CaFé</h2>
+        <p class="lead">Um espetáculo sobre café, terra e regeneração, criado em Piracicaba. Marcas que se reconhecem nesse tema podem entrar como patrocinadoras ou fornecedoras, com visibilidade nos canais do espetáculo e conteúdo para os seus próprios canais.</p>
+      </div>
+      <figure class="shot" style="max-width: 460px; justify-self: end"><img src="img/chao.jpg" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%" alt="Duas bailarinas apoiam as mãos no chão, sobre tecidos e matéria orgânica" loading="lazy"><figcaption>Trabalho anterior do Núcleo Dédalos.</figcaption></figure>
+      </div>
+      <div class="cards3">
+        <div class="biz">
+          <h3>Patrocínio</h3>
+          <p class="muted">Cotas com a sua marca no site, nas redes, no vídeo e nos materiais do espetáculo, conteúdo do processo para os seus canais e experiências para a sua equipe e os seus clientes.</p>
+        </div>
+        <div class="biz">
+          <h3>Fornecedor oficial</h3>
+          <p class="muted">O café, as mudas, a terra, o lanche da equipe: o que entra em cena e na montagem pode vir da sua marca, com o crédito de fornecedor oficial.</p>
+        </div>
+        <div class="biz">
+          <h3>Lei Rouanet</h3>
+          <p class="muted">Empresas tributadas pelo lucro real podem patrocinar pela Lei Rouanet e abater o valor do Imposto de Renda, dentro do limite da lei.</p>
+        </div>
+      </div>
+      <p><a class="btn solid" href="https://wa.me/5519992112657?text=Ol%C3%A1!%20Quero%20receber%20a%20apresenta%C3%A7%C3%A3o%20de%20cotas%20do%20Com-F%C3%A9-CaF%C3%A9." target="_blank" rel="noopener">Quero receber a apresentação de cotas</a></p>
+      <p class="muted">Fale com a produção: Tati Alves · <a href="mailto:producao.tatialves@gmail.com">producao.tatialves@gmail.com</a> · (19) 99211-2657</p>
+    </div>
+  </div>
+
+  <section id="duvidas">
+    <div class="in stack">
+      <div class="eyebrow">Dúvidas</div>
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details><summary>Destinar parte do Imposto de Renda me custa alguma coisa?</summary><p>Dentro do limite de 6% do imposto devido, não. Você adianta o valor agora e ele volta inteiro na declaração de 2027, como imposto a menos ou restituição a mais. Acima do limite, o que passar não é deduzido.</p></details>
+        <details><summary>Faço a declaração simplificada. Posso destinar?</summary><p>Na declaração simplificada não há dedução de incentivos. Você pode apoiar pelo financiamento coletivo. Se o modelo completo também for vantajoso para você, vale comparar os dois com quem faz a sua declaração.</p></details>
+        <details><summary>Sou parente de alguém da equipe. Posso deduzir?</summary><p>Não. A lei não permite deduzir quando o projeto beneficia cônjuge, parentes até o terceiro grau ou dependentes de quem doa. Seu apoio é muito bem-vindo pelo financiamento coletivo.</p></details>
+        <details><summary>Posso destinar o IR por Pix?</summary><p>Não use Pix na conta de captação. O valor precisa sair por depósito ou TED identificado com o seu CPF, para entrar no seu recibo e na sua declaração.</p></details>
+        <details><summary>Até quando posso destinar?</summary><p>Para valer na declaração de 2027, o depósito precisa cair até 30 de dezembro de 2026.</p></details>
+        <details><summary>E se o financiamento coletivo não bater a meta?</summary><p>A campanha é tudo ou nada. Se a primeira meta, de R$ 10 mil, não for atingida até 15 de janeiro, a plataforma devolve o valor para quem contribuiu.</p></details>
+        <details><summary>Posso apoiar sem aparecer?</summary><p>Pode. No financiamento coletivo, o apoio livre aceita qualquer valor e pode ser anônimo. Em todas as formas de apoio, seu nome só aparece no site, no programa ou nas redes se você quiser.</p></details>
+        <details><summary>Como sei que o dinheiro chegou ao espetáculo?</summary><p>Quem destina o IR recebe o recibo do projeto. O valor da campanha é atualizado nesta página, e quem apoiar recebe notícias dos ensaios até a estreia.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" id="apoiadores">
+    <div class="in stack">
+      <div class="eyebrow">Quem já apoia</div>
+      <h2>Obrigada a quem chegou primeiro</h2>
+      <div class="empty">Os primeiros nomes entram aqui a partir de 1º de dezembro, só para quem autorizar.</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <p><b>Realização:</b> Núcleo Dédalos · AMBIO – Representação e Assessoria Ltda. · Piracicaba/SP</p>
+    <p>Produção: Tati Alves · <a href="mailto:producao.tatialves@gmail.com">producao.tatialves@gmail.com</a> · (19) 99211-2657 · <a href="https://www.instagram.com/nucleodedalos/">@nucleodedalos</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Atualize estes três valores durante a campanha
+  const ARRECADADO = 0;          // IR + financiamento coletivo, em reais
+  const META_TOTAL = 25000;      // R$ 15 mil pelo IR + R$ 10 mil da primeira meta do coletivo
+  const ATUALIZADO = '';         // ex.: '05/12/2026'
+  const META_IR = 15000;         // meta da porta do IR, usada na calculadora
+
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const brl2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const $ = id => document.getElementById(id);
+
+  $('m-valor').textContent = brl.format(ARRECADADO);
+  $('m-meta').textContent = brl.format(META_TOTAL);
+  $('m-bar').style.width = Math.min(100, ARRECADADO / META_TOTAL * 100) + '%';
+  if (ATUALIZADO && $('m-data')) { $('m-data').textContent = ATUALIZADO; $('m-data').classList.remove('pend'); }
+
+  // links ainda sem destino
+  document.querySelectorAll('[data-pend]').forEach(a => {
+    a.title = 'Falta: ' + a.dataset.pend;
+    a.addEventListener('click', e => { if (a.getAttribute('href') === '#') e.preventDefault(); });
+  });
+
+
+  // aviso de depósito pelo WhatsApp
+  function buildMsg() {
+    const v = id => ($(id).value || '').trim();
+    const data = v('n-data') ? v('n-data').split('-').reverse().join('/') : '';
+    const txt = 'Olá! Fiz um depósito para o Com-Fé-CaFé pela Lei Rouanet e quero o recibo.\n' +
+      'Nome: ' + v('n-nome') + '\nCPF: ' + v('n-cpf') + '\nE-mail: ' + v('n-email') +
+      '\nValor: R$ ' + v('n-valor') + '\nData do depósito: ' + data + '\nVou enviar o comprovante em seguida.';
+    $('n-send').href = 'https://wa.me/5519992112657?text=' + encodeURIComponent(txt);
+  }
+  ['n-nome','n-cpf','n-email','n-valor','n-data'].forEach(id => $(id).addEventListener('input', buildMsg));
+  $('notify').addEventListener('submit', e => e.preventDefault());
+  buildMsg();
+
+  // calculadora
+  function parse(v) {
+    if (!v) return 0;
+    const s = String(v).replace(/[^\d,.-]/g, '');
+    const n = s.includes(',') ? Number(s.replace(/\./g, '').replace(',', '.')) : Number(s.replace(/\.(?=\d{3}(\D|$))/g, ''));
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function modelo() { const c = document.querySelector('input[name="modelo"]:checked'); return c ? c.value : 'completa'; }
+  function render() {
+    const m = modelo(), devido = parse($('devido').value), outros = parse($('outros').value), parente = $('parente').checked;
+    const res = $('result');
+    const show = m === 'completa' || m === 'naosei';
+    $('f-devido').hidden = !show; $('f-outros').hidden = !show;
+    res.classList.remove('blocked');
+    if (m === 'simplificada' || m === 'nao') {
+      res.classList.add('blocked');
+      $('r-label').textContent = 'Pela Lei Rouanet';
+      $('r-big').textContent = 'Sem dedução';
+      $('r-text').textContent = m === 'nao'
+        ? 'Quem não declara Imposto de Renda não tem imposto para destinar. Você pode apoiar pelo financiamento coletivo.'
+        : 'Na declaração simplificada não há dedução de incentivos. Você pode apoiar pelo financiamento coletivo.';
+      return;
+    }
+    if (parente) {
+      res.classList.add('blocked');
+      $('r-label').textContent = 'Com parentesco na equipe';
+      $('r-big').textContent = 'Sem dedução';
+      $('r-text').textContent = 'A lei não permite deduzir quando o projeto beneficia um familiar seu. Seu apoio é bem-vindo pelo financiamento coletivo.';
+      return;
+    }
+    const limite = Math.max(0, devido * 0.06 - outros);
+    $('r-label').textContent = m === 'naosei' ? 'Se a sua declaração for completa, você pode destinar até' : 'Você pode destinar até';
+    $('r-big').textContent = brl2.format(limite);
+    if (limite <= 0) {
+      $('r-text').textContent = devido <= 0 ? 'Informe o imposto devido da sua última declaração para ver o seu limite.' : 'Os outros incentivos que você já usa ocupam todo o limite de 6%.';
+      return;
+    }
+    const n = Math.ceil(META_IR / limite);
+    $('r-text').textContent = 'É 6% do seu imposto devido' + (outros > 0 ? ', menos o que você já destina a outros incentivos' : '') + '. ' +
+      (n <= 1 ? 'Sozinho, esse valor completa a meta do IR em dezembro.' : 'Com ' + n + ' pessoas destinando esse valor, a parte do IR chega à meta de ' + brl.format(META_IR) + '.');
+  }
+  ['devido', 'outros'].forEach(id => {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('blur', () => { const v = parse($(id).value); $(id).value = v ? v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0,00'; });
+  });
+  document.querySelectorAll('input[name="modelo"], #parente').forEach(el => el.addEventListener('change', render));
+  $('calc').addEventListener('submit', e => e.preventDefault());
+  render();
+})();
+</script>
+
+</body>
+</html>
